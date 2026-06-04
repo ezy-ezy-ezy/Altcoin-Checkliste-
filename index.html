@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Altcoin Kontext Checkliste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;
+  --s1:#111111;
+  --s2:#181818;
+  --s3:#202020;
+  --border:#252525;
+  --border2:#2e2e2e;
+  --text:#f2f2f2;
+  --muted:#555;
+  --muted2:#888;
+  /* Orange accent — SidekickAnalyze brand */
+  --orange:#f07c2a;
+  --orange-dim:rgba(240,124,42,0.10);
+  --orange-border:rgba(240,124,42,0.30);
+  --orange-bright:#ff8c3a;
+  /* Neutrals */
+  --gray:#c8c8c8;
+  --gray-dim:rgba(200,200,200,0.07);
+  /* Keep semantic colors but tone them toward brand */
+  --blue:#7eb8f7;
+  --blue-dim:rgba(126,184,247,0.08);
+  --blue-border:rgba(126,184,247,0.20);
+  --green:#4ade80;
+  --green-dim:rgba(74,222,128,0.09);
+  --red:#f87171;
+  --red-dim:rgba(248,113,113,0.09);
+  --amber:#fbbf24;
+  --amber-dim:rgba(251,191,36,0.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-weight:600;line-height:1.6;min-height:100vh}
+.page{max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 8rem}
+
+/* HEADER */
+.app-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:2rem;border-bottom:1px solid var(--border2);margin-bottom:2.5rem}
+.logo-group{display:flex;align-items:baseline;gap:14px}
+.app-title{font-family:'IBM Plex Mono',monospace;font-size:1.35rem;font-weight:700;color:var(--text);letter-spacing:1px}
+.app-title .accent{color:var(--orange)}
+.app-ver{font-family:'IBM Plex Mono',monospace;font-size:0.88rem;color:var(--muted);letter-spacing:2px}
+.reset-btn{font-family:'IBM Plex Mono',monospace;font-size:0.9rem;color:var(--muted2);background:none;border:1px solid var(--border2);padding:7px 16px;border-radius:4px;cursor:pointer;letter-spacing:1px;transition:all 0.2s}
+.reset-btn:hover{border-color:var(--orange);color:var(--orange)}
+
+/* PROGRESS */
+.progress-wrap{margin-bottom:2.5rem}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.progress-label{font-family:'IBM Plex Mono',monospace;font-size:0.86rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.progress-count{font-family:'IBM Plex Mono',monospace;font-size:0.96rem;color:var(--orange)}
+.progress-bar{height:1px;background:var(--border2);position:relative}
+.progress-fill{height:1px;background:var(--orange);position:absolute;left:0;top:0;transition:width 0.4s ease}
+
+/* SECTION */
+.section{margin-bottom:2.5rem}
+.section-header{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--s2);border:1px solid var(--border2);border-bottom:none;border-radius:6px 6px 0 0}
+.section-num{font-family:'IBM Plex Mono',monospace;font-size:0.94rem;color:var(--muted);letter-spacing:2px;min-width:30px}
+.section-title{font-family:'IBM Plex Mono',monospace;font-size:1.05rem;font-weight:700;color:var(--text);letter-spacing:2px;text-transform:uppercase}
+.section-tag{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:0.9rem;padding:3px 10px;border-radius:3px;letter-spacing:1px}
+.section-body{border:1px solid var(--border2);border-radius:0 0 6px 6px;overflow:hidden}
+
+/* ITEM */
+.item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:15px 20px;border-bottom:1px solid var(--border);background:var(--s1);transition:background 0.12s}
+.item:last-child{border-bottom:none}
+.item:hover{background:var(--s2)}
+.item.sub-item{padding-left:40px;background:rgba(0,0,0,0.3)}
+.item.sub-item:hover{background:rgba(0,0,0,0.4)}
+.item-left{display:flex;align-items:flex-start;gap:12px}
+.item-dot{width:4px;height:4px;border-radius:50%;background:var(--muted);flex-shrink:0;margin-top:9px}
+.item-text{font-size:1.02rem;font-weight:700;color:var(--text);line-height:1.5}
+.item-sub{font-size:0.99rem;font-weight:600;color:var(--muted2);margin-top:2px}
+.stopp-badge{font-family:'IBM Plex Mono',monospace;font-size:0.9rem;padding:2px 8px;border-radius:2px;background:var(--red-dim);color:var(--red);border:1px solid rgba(248,113,113,0.3);margin-left:10px;vertical-align:middle;letter-spacing:1px}
+.item.answered-yes .item-text{color:var(--muted2);font-weight:400}
+.item.answered-no .item-text{color:var(--red)}
+
+/* TOGGLE */
+.toggle-wrap{display:flex;gap:4px;flex-shrink:0}
+.tog-btn{width:38px;height:38px;border-radius:4px;border:1px solid var(--border2);background:none;cursor:pointer;font-size:1.05rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all 0.15s;color:var(--muted);font-family:'IBM Plex Sans',sans-serif}
+.tog-btn:hover{background:var(--s3);border-color:var(--border2)}
+.tog-btn.yes{background:var(--green-dim);border-color:var(--green);color:var(--green)}
+.tog-btn.no{background:var(--red-dim);border-color:var(--red);color:var(--red)}
+
+/* NEWS */
+.news-feed{padding:16px 20px;background:var(--s1);border-bottom:1px solid var(--border)}
+.news-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.news-status{font-family:'IBM Plex Mono',monospace;font-size:0.96rem;color:var(--muted);letter-spacing:1px}
+.news-status.ok{color:var(--green)}
+.news-status.err{color:var(--amber)}
+.news-refresh-btn{font-family:'IBM Plex Mono',monospace;font-size:0.92rem;color:var(--orange);background:var(--orange-dim);border:1px solid var(--orange-border);padding:4px 12px;border-radius:3px;cursor:pointer;letter-spacing:1px}
+.news-refresh-btn:hover{background:rgba(240,124,42,0.18)}
+.news-item{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.news-item:last-child{border-bottom:none}
+.news-left{display:flex;flex-direction:column;gap:4px;flex-shrink:0;width:72px}
+.news-source{font-family:'IBM Plex Mono',monospace;font-size:0.9rem;color:var(--orange);background:var(--orange-dim);padding:2px 6px;border-radius:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid var(--orange-border)}
+.news-sent{font-family:'IBM Plex Mono',monospace;font-size:0.9rem;padding:2px 6px;border-radius:2px;white-space:nowrap}
+.sent-pos{background:var(--green-dim);color:var(--green);border:1px solid rgba(74,222,128,0.3)}
+.sent-neg{background:var(--red-dim);color:var(--red);border:1px solid rgba(248,113,113,0.3)}
+.sent-neu{background:var(--gray-dim);color:var(--muted2);border:1px solid var(--border)}
+.news-body{flex:1}
+.news-title{font-size:0.95rem;font-weight:700;color:var(--gray);line-height:1.4}
+.news-title a{color:inherit;text-decoration:none}
+.news-title a:hover{color:var(--orange)}
+.news-time{font-family:'IBM Plex Mono',monospace;font-size:0.89rem;color:var(--muted);margin-top:3px}
+
+
+.news-link-btn:hover{background:rgba(126,184,247,0.18)}
+
+
+
+/* DXY */
+.dxy-box{padding:18px 20px;background:var(--s1);border-bottom:1px solid var(--border);display:flex;gap:14px}
+.dxy-card{flex:1;border-radius:5px;padding:14px 16px}
+.dxy-up{background:var(--red-dim);border:1px solid rgba(248,113,113,0.2)}
+.dxy-down{background:var(--green-dim);border:1px solid rgba(74,222,128,0.2)}
+.dxy-head{font-family:'IBM Plex Mono',monospace;font-size:1.02rem;font-weight:700;letter-spacing:2px;margin-bottom:10px}
+.dxy-up .dxy-head{color:var(--red)}
+.dxy-down .dxy-head{color:var(--green)}
+.dxy-chain{display:flex;align-items:center;gap:10px}
+.dxy-pair{display:flex;flex-direction:column;align-items:center;gap:1px}
+.dxy-ticker{font-family:'IBM Plex Mono',monospace;font-size:0.94rem;color:var(--muted2);letter-spacing:1px}
+.dxy-arr{font-size:1.7rem;font-weight:700;line-height:1.1}
+.dxy-up .dxy-arr{color:var(--red)}
+.dxy-down .dxy-arr{color:var(--green)}
+.dxy-sep{width:20px;height:1px;background:var(--border2);flex-shrink:0}
+.dxy-note{font-family:'IBM Plex Mono',monospace;font-size:0.92rem;margin-top:8px;letter-spacing:0.5px}
+.dxy-up .dxy-note{color:rgba(248,113,113,0.6)}
+.dxy-down .dxy-note{color:rgba(74,222,128,0.6)}
+
+/* SEL ROW */
+.sel-row{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px;background:var(--s1);border-bottom:1px solid var(--border);align-items:center}
+.sel-lbl{font-family:'IBM Plex Mono',monospace;font-size:0.92rem;color:var(--muted);letter-spacing:1px;min-width:80px}
+.sel-btn{font-family:'IBM Plex Mono',monospace;font-size:0.96rem;padding:5px 14px;border-radius:3px;border:1px solid var(--border2);background:none;color:var(--muted2);cursor:pointer;letter-spacing:0.5px;transition:all 0.15s}
+.sel-btn:hover{border-color:var(--orange-border);color:var(--orange)}
+.sel-btn.a-bull{background:var(--green-dim);border-color:rgba(74,222,128,0.4);color:var(--green)}
+.sel-btn.a-bear{background:var(--red-dim);border-color:rgba(248,113,113,0.4);color:var(--red)}
+.sel-btn.a-range{background:var(--amber-dim);border-color:rgba(251,191,36,0.3);color:var(--amber)}
+.sel-btn.a-unclear{background:var(--red-dim);border-color:rgba(248,113,113,0.3);color:var(--red)}
+.sel-btn.a-on{background:var(--orange-dim);border-color:var(--orange-border);color:var(--orange)}
+.trend-result{padding:10px 20px;font-family:'IBM Plex Mono',monospace;font-size:0.92rem;font-weight:600;border-bottom:1px solid var(--border);display:none;letter-spacing:0.5px}
+.tr-bull{background:var(--green-dim);color:var(--green)}
+.tr-bear{background:var(--red-dim);color:var(--red)}
+.tr-range{background:var(--amber-dim);color:var(--amber)}
+.tr-unclear{background:var(--red-dim);color:var(--red)}
+
+/* TF GRID */
+.tf-section{padding:14px 20px;background:var(--s1);border-bottom:1px solid var(--border)}
+.tf-lbl{font-family:'IBM Plex Mono',monospace;font-size:0.96rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.tf-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tf-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:4px;border:1px solid var(--border2);background:var(--s2)}
+.tf-name{font-family:'IBM Plex Mono',monospace;font-size:0.95rem;font-weight:700;color:var(--gray)}
+.tf-sub{font-family:'IBM Plex Mono',monospace;font-size:0.9rem;color:var(--muted);display:block;margin-top:1px;font-weight:600}
+.tf-btns{display:flex;gap:4px}
+.tf-btn{width:30px;height:30px;border-radius:3px;border:1px solid var(--border2);background:none;cursor:pointer;font-size:0.99rem;display:flex;align-items:center;justify-content:center;transition:all 0.15s;color:var(--muted)}
+.tf-btn:hover{background:var(--s3)}
+.tf-btn.bull{background:var(--green-dim);border-color:rgba(74,222,128,0.5);color:var(--green)}
+.tf-btn.bear{background:var(--red-dim);border-color:rgba(248,113,113,0.5);color:var(--red)}
+.tf-btn.range{background:var(--amber-dim);border-color:rgba(251,191,36,0.4);color:var(--amber)}
+.tf-btn.unclear{background:var(--gray-dim);border-color:var(--border2);color:var(--muted2)}
+.tf-summary{margin-top:10px;padding:8px 12px;background:var(--s2);border:1px solid var(--border);border-radius:4px;font-family:'IBM Plex Mono',monospace;font-size:0.9rem;display:none;line-height:2}
+
+/* INFO NOTE */
+.info-note{padding:10px 20px;background:var(--s1);border-bottom:1px solid var(--border);border-left:2px solid var(--orange);font-size:0.92rem;font-weight:700;color:var(--gray);letter-spacing:0.2px}
+
+/* SUBSECTION */
+.subsec{display:none}.subsec.on{display:block}
+
+/* CLASSIF */
+.classif-body{padding:18px 20px;background:var(--s1)}
+.classif-top-lbl{font-family:'IBM Plex Mono',monospace;font-size:0.96rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.cat-block{border:1px solid var(--border2);border-radius:5px;overflow:hidden;margin-bottom:10px}
+.cat-head{padding:10px 16px;display:flex;align-items:center;gap:10px;background:var(--s2)}
+.cat-head-label{font-family:'IBM Plex Mono',monospace;font-size:1.0rem;font-weight:700;letter-spacing:2px}
+.cat-body{padding:10px 16px;display:flex;flex-direction:column;gap:8px}
+.crit-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.crit-lbl{font-size:0.95rem;font-weight:700;color:var(--gray);flex:1}
+.crit-btns{display:flex;gap:4px}
+.crit-btn{width:34px;height:34px;border-radius:3px;border:1px solid var(--border2);background:none;cursor:pointer;font-size:1.05rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all 0.15s;color:var(--muted)}
+.crit-btn:hover{background:var(--s3)}
+.crit-btn.yes{background:var(--green-dim);border-color:rgba(74,222,128,0.5);color:var(--green)}
+.crit-btn.no{background:var(--red-dim);border-color:rgba(248,113,113,0.5);color:var(--red)}
+;cursor:pointer;letter-spacing:2px;transition:all 0.2s;margin-top:14px}
+.classify-btn:hover{background:rgba(126,184,247,0.18)}
+.grade-box{margin-top:14px;padding:18px;border-radius:5px;border:1px solid var(--border2);background:var(--s2);display:none}
+.grade-box.on{display:block}
+.grade-label{font-family:'IBM Plex Mono',monospace;font-size:2.5rem;font-weight:700;line-height:1;margin-bottom:10px}
+.g-aplus{color:var(--green)}
+.g-a{color:#86efac}
+.g-b{color:var(--amber)}
+.g-c{color:#fb923c}
+.g-none{color:var(--red)}
+.grade-reasons{font-size:0.92rem;font-weight:600;color:var(--muted2);line-height:1.8}
+.grade-reasons strong{color:var(--gray);display:block;margin-bottom:4px;font-weight:700}
+.grade-hint{font-family:'IBM Plex Mono',monospace;font-size:0.96rem;color:var(--amber);margin-top:12px;padding-top:12px;border-top:1px solid var(--border);line-height:1.6;letter-spacing:0.3px}
+
+
+/* CAL LINKS */
+.cal-links-bar{padding:16px 20px;background:var(--s1);border-bottom:1px solid var(--border)}
+.cal-links-label{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:12px}
+.cal-links-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.cal-link-btn{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:5px;text-decoration:none;transition:all 0.18s;border:1px solid var(--border2)}
+.cal-link-btn:hover{transform:translateY(-1px)}
+.cal-macro{background:var(--red-dim);border-color:rgba(248,113,113,0.25)}
+.cal-macro:hover{background:rgba(248,113,113,0.18);border-color:rgba(248,113,113,0.5)}
+.cal-crypto{background:var(--orange-dim);border-color:var(--orange-border)}
+.cal-crypto:hover{background:rgba(240,124,42,0.18);border-color:rgba(240,124,42,0.5)}
+.cal-icon{font-size:1.3rem;flex-shrink:0}
+.cal-link-name{font-family:'IBM Plex Mono',monospace;font-size:0.88rem;font-weight:700;letter-spacing:1px}
+.cal-macro .cal-link-name{color:var(--red)}
+.cal-crypto .cal-link-name{color:var(--orange)}
+.cal-link-sub{font-size:0.78rem;font-weight:600;color:var(--muted2);margin-top:2px}
+.cal-arrow{font-size:1.1rem;font-weight:700;margin-left:auto;flex-shrink:0}
+.cal-macro .cal-arrow{color:var(--red)}
+.cal-crypto .cal-arrow{color:var(--orange)}
+.cal-hint{font-family:'IBM Plex Mono',monospace;font-size:0.76rem;font-weight:700;color:var(--amber);letter-spacing:0.5px;padding:8px 12px;background:var(--amber-dim);border:1px solid rgba(251,191,36,0.2);border-radius:4px}
+
+/* VERDICT */
+.verdict{margin-top:3rem;padding:22px 24px;border-radius:6px;border:1px solid var(--border2);background:var(--s2);display:flex;align-items:center;gap:20px;transition:all 0.3s}
+.verdict-icon{font-family:'IBM Plex Mono',monospace;font-size:2rem;font-weight:700;flex-shrink:0;width:50px;text-align:center}
+.verdict-text{}
+.verdict-title{font-family:'IBM Plex Mono',monospace;font-size:1.05rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.verdict-sub{font-size:0.9rem;color:var(--muted2);margin-top:4px;font-weight:600}
+.verdict.go{background:var(--green-dim);border-color:rgba(74,222,128,0.3)}
+.verdict.go .verdict-icon{color:var(--green)}
+.verdict.stop{background:var(--red-dim);border-color:rgba(248,113,113,0.3)}
+.verdict.stop .verdict-icon{color:var(--red)}
+.verdict.warn{background:var(--amber-dim);border-color:rgba(251,191,36,0.25)}
+.verdict.warn .verdict-icon{color:var(--amber)}
+
+/* SETUP SUB */
+.setup-sub{display:none}.setup-sub.on{display:block}
+
+/* ENTRY WAIT BOX */
+.entry-wait-box{padding:10px 20px 10px 40px;background:var(--s2);border-bottom:1px solid var(--border);border-left:3px solid var(--amber);display:flex;flex-direction:column;gap:3px}
+.ewb-label{font-family:'IBM Plex Mono',monospace;font-size:0.86rem;color:var(--amber);letter-spacing:1px;font-weight:700}
+.ewb-sub{font-size:0.84rem;color:var(--muted2);font-weight:600;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="logo-group">
+    <div class="app-title">ALT<span class="accent">COIN</span>_CHECK</div>
+    <div class="app-ver">V3.1</div>
+  </div>
+  <button class="reset-btn" onclick="resetAll()">↺ RESET</button>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-meta">
+    <span class="progress-label">FORTSCHRITT</span>
+    <span class="progress-count" id="prog-count">0 / 0</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+</div>
+
+<!-- ═══ NEWS ═══ -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">00</span>
+    <span class="section-title">News Check</span>
+    <span class="section-tag" style="background:var(--orange-dim);color:var(--orange);border:1px solid var(--orange-border)">EBENE −1</span>
+  </div>
+  <div class="section-body">
+    <div class="news-feed">
+
+      <div id="news-container"></div>
+    </div>
+
+    <!-- Kalender-Links -->
+    <div class="cal-links-bar">
+      <div class="cal-links-row">
+        <a class="cal-link-btn cal-macro" href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">
+          <span class="cal-icon">📅</span>
+          <div>
+            <div class="cal-link-name">FOREXFACTORY</div>
+            <div class="cal-link-sub">Makro · Red Events · USD</div>
+          </div>
+          <span class="cal-arrow">↗</span>
+        </a>
+        <a class="cal-link-btn cal-crypto" href="https://www.cryptocraft.com/calendar" target="_blank" rel="noopener">
+          <span class="cal-icon">₿</span>
+          <div>
+            <div class="cal-link-name">CRYPTOCRAFT</div>
+            <div class="cal-link-sub">Krypto Events · Listings · Unlocks</div>
+          </div>
+          <span class="cal-arrow">↗</span>
+        </a>
+      </div>
+      <div class="cal-hint">⚠ Red Events auf ForexFactory = sofortiger Session-Stopp</div>
+    </div>
+
+    <div class="item" id="item-news-macro" style="border-left:2px solid var(--red)">
+      <div class="item-left">
+        <div class="item-dot" style="background:var(--red)"></div>
+        <div>
+          <div class="item-text">Kein Tier-1 Makro-Event in den nächsten 4h <span class="stopp-badge">STOPP</span></div>
+          <div class="item-sub">FOMC · CPI · PPI · NFP · GDP — bei Treffer Session sofort beenden</div>
+        </div>
+      </div>
+      <div class="toggle-wrap">
+        <button class="tog-btn" onclick="setItem('item-news-macro','yes',this)">✓</button>
+        <button class="tog-btn" onclick="setItem('item-news-macro','no',this)">✗</button>
+      </div>
+    </div>
+
+    <div class="item" id="item-news-crypto">
+      <div class="item-left">
+        <div class="item-dot"></div>
+        <div>
+          <div class="item-text">Keine kritische Krypto-News</div>
+          <div class="item-sub">Regulierung · ETF-Outflows · Hacks · Exploits</div>
+        </div>
+      </div>
+      <div class="toggle-wrap">
+        <button class="tog-btn" onclick="setItem('item-news-crypto','yes',this)">✓</button>
+        <button class="tog-btn" onclick="setItem('item-news-crypto','no',this)">✗</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DXY ═══ -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <span class="section-title">DXY Check</span>
+    <span class="section-tag" style="background:var(--amber-dim);color:var(--amber);border:1px solid rgba(251,191,36,0.25)">MAKRO</span>
+  </div>
+  <div class="section-body">
+    <div class="dxy-box">
+      <div class="dxy-card dxy-up">
+        <div class="dxy-head">DXY STEIGT</div>
+        <div class="dxy-chain">
+          <div class="dxy-pair"><span class="dxy-ticker">DXY</span><span class="dxy-arr">↑</span></div>
+          <div class="dxy-sep"></div>
+          <div class="dxy-pair"><span class="dxy-ticker">BTC</span><span class="dxy-arr">↓</span></div>
+          <div class="dxy-sep"></div>
+          <div class="dxy-pair"><span class="dxy-ticker">ALTS</span><span class="dxy-arr">↓↓</span></div>
+        </div>
+        <div class="dxy-note">RISK-OFF · DOLLAR DOMINIERT</div>
+      </div>
+      <div class="dxy-card dxy-down">
+        <div class="dxy-head">DXY FÄLLT</div>
+        <div class="dxy-chain">
+          <div class="dxy-pair"><span class="dxy-ticker">DXY</span><span class="dxy-arr">↓</span></div>
+          <div class="dxy-sep"></div>
+          <div class="dxy-pair"><span class="dxy-ticker">BTC</span><span class="dxy-arr">↑</span></div>
+          <div class="dxy-sep"></div>
+          <div class="dxy-pair"><span class="dxy-ticker">ALTS</span><span class="dxy-arr">↑↑</span></div>
+        </div>
+        <div class="dxy-note">RISK-ON · LIQUIDITÄT FLIESST</div>
+      </div>
+    </div>
+    <div class="item" id="item-dxy-pump" style="border-left:2px solid var(--red)">
+      <div class="item-left"><div class="item-dot" style="background:var(--red)"></div>
+        <div><div class="item-text">DXY kein aggressiver Aufwärtsdruck <span class="stopp-badge">STOPP</span></div>
+          <div class="item-sub">Starker DXY-Pump = Risk-Off</div></div>
+      </div>
+      <div class="toggle-wrap">
+        <button class="tog-btn" onclick="setItem('item-dxy-pump','yes',this)">✓</button>
+        <button class="tog-btn" onclick="setItem('item-dxy-pump','no',this)">✗</button>
+      </div>
+    </div>
+    <div class="item" id="item-dxy-res">
+      <div class="item-left"><div class="item-dot"></div>
+        <div><div class="item-text">DXY nicht an Major Resistance mit Breakout-Potential</div></div>
+      </div>
+      <div class="toggle-wrap">
+        <button class="tog-btn" onclick="setItem('item-dxy-res','yes',this)">✓</button>
+        <button class="tog-btn" onclick="setItem('item-dxy-res','no',this)">✗</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BTC HTF ═══ -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <span class="section-title">BTC — HTF Analyse</span>
+    <span class="section-tag" style="background:var(--amber-dim);color:var(--amber);border:1px solid rgba(251,191,36,0.25)">50–70% FILTER</span>
+  </div>
+  <div class="section-body">
+    <div class="info-note">Altcoin-Setup erst genauer anschauen wenn BTC-Filter eindeutig ist — Altcoin-Charts laufend sauber und aktuell halten.</div>
+
+    <div class="item" id="item-btc-manip" style="border-left:2px solid var(--red)">
+      <div class="item-left"><div class="item-dot" style="background:var(--red)"></div>
+        <div><div class="item-text">Keine aktive Manipulation / Liquidation auf HTF <span class="stopp-badge">STOPP</span></div>
+          <div class="item-sub">Laufende Sweep-Bewegung auf Monthly / Weekly / Daily</div></div>
+      </div>
+      <div class="toggle-wrap">
+        <button class="tog-btn" onclick="setItem('item-btc-manip','yes',this)">✓</button>
+        <button class="tog-btn" onclick="setItem('item-btc-manip','no',this)">✗</button>
+      </div>
+    </div>
+    <div class="item" id="item-btc-ntzone" style="border-left:2px solid var(--red)">
+      <div class="item-left"><div class="item-dot" style="background:var(--red)"></div>
+        <div><div class="item-text">BTC nicht in No-Trade-Zone <span class="stopp-badge">STOPP</span></div>
+          <div class="item-sub">Zwischen zwei Levels ohne Richtung</div></div>
+      </div>
+      <div class="toggle-wrap">
+        <button class="tog-btn" onclick="setItem('item-btc-ntzone','yes',this)">✓</button>
+        <button class="tog-btn" onclick="setItem('item-btc-ntzone','no',this)">✗</button>
+      </div>
+    </div>
+
+    <!-- TF HTF -->
+    <div class="tf-section">
+      <div class="tf-lbl">Zeitrahmen HTF — einzeln einschätzen</div>
+      <div class="tf-grid">
+        <div class="tf-row">
+          <div><span class="tf-name">MONTHLY</span><span class="tf-sub">Überblick</span></div>
+          <div class="tf-btns">
+            <button class="tf-btn" title="Bullish" onclick="setTF('monthly','bull',this)">▲</button>
+            <button class="tf-btn" title="Bearish" onclick="setTF('monthly','bear',this)">▼</button>
+            <button class="tf-btn" title="Range" onclick="setTF('monthly','range',this)">⇔</button>
+            <button class="tf-btn" title="Unklar" onclick="setTF('monthly','unclear',this)">?</button>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div><span class="tf-name">WEEKLY</span><span class="tf-sub">Struktur</span></div>
+          <div class="tf-btns">
+            <button class="tf-btn" title="Bullish" onclick="setTF('weekly','bull',this)">▲</button>
+            <button class="tf-btn" title="Bearish" onclick="setTF('weekly','bear',this)">▼</button>
+            <button class="tf-btn" title="Range" onclick="setTF('weekly','range',this)">⇔</button>
+            <button class="tf-btn" title="Unklar" onclick="setTF('weekly','unclear',this)">?</button>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div><span class="tf-name">DAILY</span><span class="tf-sub">Kontext</span></div>
+          <div class="tf-btns">
+            <button class="tf-btn" title="Bullish" onclick="setTF('daily','bull',this)">▲</button>
+            <button class="tf-btn" title="Bearish" onclick="setTF('daily','bear',this)">▼</button>
+            <button class="tf-btn" title="Range" onclick="setTF('daily','range',this)">⇔</button>
+            <button class="tf-btn" title="Unklar" onclick="setTF('daily','unclear',this)">?</button>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div><span class="tf-name">H12</span><span class="tf-sub">Trigger</span></div>
+          <div class="tf-btns">
+            <button class="tf-btn" title="Bullish" onclick="setTF('h12','bull',this)">▲</button>
+            <button class="tf-btn" title="Bearish" onclick="setTF('h12','bear',this)">▼</button>
+            <button class="tf-btn" title="Range" onclick="setTF('h12','range',this)">⇔</button>
+            <button class="tf-btn" title="Unklar" onclick="setTF('h12','unclear',this)">?</button>
+          </div>
+        </div>
+      </div>
+      <div class="tf-summary" id="tf-htf-summary"></div>
+    </div>
+
+    <!-- Phase -->
+    <div class="sel-row">
+      <span class="sel-lbl">HTF PHASE</span>
+      <button class="sel-btn" data-g="phase" onclick="selBtn(this,'on')">IMPULS</button>
+      <button class="sel-btn" data-g="phase" onclick="selBtn(this,'on')">AKKUMULATION</button>
+      <button class="sel-btn" data-g="phase" onclick="selBtn(this,'on')">MANIPULATION</button>
+    </div>
+
+    <!-- Support -->
+    <div class="sel-row" style="border-top:1px solid var(--border2)">
+      <span class="sel-lbl">SUPPORT</span>
+      <button class="sel-btn" data-g="sup" onclick="selBtn(this,'on');showSub('sup-sub',false)">KEIN</button>
+      <button class="sel-btn" data-g="sup" onclick="selBtn(this,'on');showSub('sup-sub',true)">VORHANDEN</button>
+    </div>
+    <div id="sup-sub" class="subsec">
+      <div class="item sub-item" id="item-sup-react">
+        <div class="item-left"><div class="item-dot" style="background:var(--amber)"></div>
+          <div><div class="item-text">Reaktion am Support abwarten</div>
+            <div class="item-sub">Kein Entry ohne Bestätigung</div></div>
+        </div>
+        <div class="toggle-wrap">
+          <button class="tog-btn" onclick="setItem('item-sup-react','yes',this)">✓</button>
+          <button class="tog-btn" onclick="setItem('item-sup-react','no',this)">✗</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resistenz -->
+    <div class="sel-row" style="border-top:1px solid var(--border2)">
+      <span class="sel-lbl">RESISTENZ</span>
+      <button class="sel-btn" data-g="res" onclick="selBtn(this,'on');showSub('res-sub',false)">KEINE</button>
+      <button class="sel-btn" data-g="res" onclick="selBtn(this,'on');showSub('res-sub',true)">VORHANDEN</button>
+    </div>
+    <div id="res-sub" class="subsec">
+      <div class="item sub-item" id="item-res-react">
+        <div class="item-left"><div class="item-dot" style="background:var(--amber)"></div>
+          <div><div class="item-text">Reaktion an der Resistenz abwarten</div>
+            <div class="item-sub">Kein Entry ohne Bestätigung</div></div>
+        </div>
+        <div class="toggle-wrap">
+          <button class="tog-btn" onclick="setItem('item-res-react','yes',this)">✓</button>
+          <button class="tog-btn" onclick="setItem('item-res-react','no',this)">✗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BTC LTF ═══ -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <span class="section-title">BTC — LTF Reaktion</span>
+    <span class="section-tag" style="background:var(--orange-dim);color:var(--orange);border:1px solid var(--orange-border)">H4 · M30</span>
+  </div>
+  <div class="section-body">
+    <!-- TF LTF -->
+    <div class="tf-section">
+      <div class="tf-lbl">Zeitrahmen LTF — einzeln einschätzen</div>
+      <div class="tf-grid">
+        <div class="tf-row">
+          <div><span class="tf-name">H4</span><span class="tf-sub">LTF Struktur</span></div>
+          <div class="tf-btns">
+            <button class="tf-btn" title="Bullish" onclick="setTF('h4','bull',this)">▲</button>
+            <button class="tf-btn" title="Bearish" onclick="setTF('h4','bear',this)">▼</button>
+            <button class="tf-btn" title="Range" onclick="setTF('h4','range',this)">⇔</button>
+            <button class="tf-btn" title="Unklar" onclick="setTF('h4','unclear',this)">?</button>
+          </div>
+        </div>
+        <div class="tf-row">
+          <div><span class="tf-name">M30</span><span class="tf-sub">LTF Bestätigung</span></div>
+          <div class="tf-btns">
+            <button class="tf-btn" title="Bullish" onclick="setTF('m30','bull',this)">▲</button>
+            <button class="tf-btn" title="Bearish" onclick="setTF('m30','bear',this)">▼</button>
+            <button class="tf-btn" title="Range" onclick="setTF('m30','range',this)">⇔</button>
+            <button class="tf-btn" title="Unklar" onclick="setTF('m30','unclear',this)">?</button>
+          </div>
+        </div>
+      </div>
+      <div class="tf-summary" id="tf-ltf-summary"></div>
+    </div>
+
+    <!-- Trend selector -->
+    <div class="sel-row" style="border-top:1px solid var(--border2)">
+      <span class="sel-lbl">TREND</span>
+      <button class="sel-btn" data-g="trend" onclick="selTrend(this,'bull')">BULLISH</button>
+      <button class="sel-btn" data-g="trend" onclick="selTrend(this,'bear')">BEARISH</button>
+      <button class="sel-btn" data-g="trend" onclick="selTrend(this,'range')">RANGE</button>
+      <button class="sel-btn" data-g="trend" onclick="selTrend(this,'unclear')">UNKLAR</button>
+    </div>
+    <div id="trend-result" class="trend-result"></div>
+
+    <!-- Trend Break -->
+    <div class="item" id="item-break-h4">
+      <div class="item-left"><div class="item-dot"></div>
+        <div><div class="item-text">Trend Break — H4</div>
+          <div class="item-sub">Strukturbruch auf H4 bestätigt</div></div>
+      </div>
+      <div class="toggle-wrap">
+        <button class="tog-btn" onclick="setItem('item-break-h4','yes',this)">✓</button>
+        <button class="tog-btn" onclick="setItem('item-break-h4','no',this)">✗</button>
+      </div>
+    </div>
+
+    <!-- Trend Confirmation H4 -->
+    <div class="item" id="item-conf-h4">
+      <div class="item-left"><div class="item-dot"></div>
+        <div><div class="item-text">Trend Confirmation — H4</div>
+          <div class="item-sub">Bestätigung des Strukturbruchs auf H4</div></div>
+      </div>
+      <div class="toggle-wrap">
+        <button class="tog-btn" onclick="setItem('item-conf-h4','yes',this)">✓</button>
+        <button class="tog-btn" onclick="setItem('item-conf-h4','no',this)">✗</button>
+      </div>
+    </div>
+
+    <!-- Trend Confirmation M30 -->
+    <div class="item" id="item-conf-m30">
+      <div class="item-left"><div class="item-dot"></div>
+        <div><div class="item-text">Trend Confirmation — M30</div>
+          <div class="item-sub">Bestätigung der Richtung auf M30</div></div>
+      </div>
+      <div class="toggle-wrap">
+        <button class="tog-btn" onclick="setItem('item-conf-m30','yes',this)">✓</button>
+        <button class="tog-btn" onclick="setItem('item-conf-m30','no',this)">✗</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ SECTION 04 — ENTRY CHECKLISTE ═══ -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <span class="section-title">Setup Entry</span>
+    <span class="section-tag" style="background:var(--orange-dim);color:var(--orange);border:1px solid var(--orange-border)">ENTRY CHECKLISTE</span>
+  </div>
+  <div class="section-body">
+
+    <!-- Setup-Typ (RC Gate) -->
+    <div style="padding:14px 20px;background:var(--s1);border-bottom:1px solid var(--border)">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px">Setup-Typ</div>
+      <div style="display:flex;gap:8px">
+        <button class="sel-btn" id="gate-spot-btn" onclick="selectSetupType('spot')">H4 SPOT</button>
+        <button class="sel-btn" id="gate-lev-btn" onclick="selectSetupType('lev')">M30 LEV</button>
+      </div>
+    </div>
+
+    <!-- SPOT: Daily RC Gate -->
+    <div id="gate-spot" style="display:none">
+      <div class="item" id="item-daily-rc" style="border-left:3px solid var(--orange)">
+        <div class="item-left">
+          <div class="item-dot" style="background:var(--orange)"></div>
+          <div>
+            <div class="item-text">Daily Reversal Candle vorhanden</div>
+            <div class="item-sub">Voraussetzung H4 Spot — ohne Daily R.C. kein Setup</div>
+          </div>
+        </div>
+        <div class="toggle-wrap">
+          <button class="tog-btn" onclick="setRCGate('item-daily-rc','spot','yes',this)">✓</button>
+          <button class="tog-btn" onclick="setRCGate('item-daily-rc','spot','no',this)">✗</button>
+        </div>
+      </div>
+      <div id="spot-wait" style="display:none;padding:12px 20px 12px 40px;background:var(--s2);border-bottom:1px solid var(--border);border-left:3px solid var(--orange)">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.84rem;color:var(--orange);letter-spacing:1px;margin-bottom:4px">⏳ WARTEN AUF: Daily Reversal Candle</div>
+        <div style="font-size:0.83rem;color:var(--muted2);font-weight:600;line-height:1.7">→ Daily Chart öffnen · Alarm auf Daily Close setzen</div>
+      </div>
+    </div>
+
+    <!-- LEV: H4 RC Gate -->
+    <div id="gate-lev" style="display:none">
+      <div class="item" id="item-h4-rc" style="border-left:3px solid var(--orange)">
+        <div class="item-left">
+          <div class="item-dot" style="background:var(--orange)"></div>
+          <div>
+            <div class="item-text">H4 Reversal Candle vorhanden</div>
+            <div class="item-sub">Voraussetzung M30 Lev — ohne H4 R.C. kein Setup</div>
+          </div>
+        </div>
+        <div class="toggle-wrap">
+          <button class="tog-btn" onclick="setRCGate('item-h4-rc','lev','yes',this)">✓</button>
+          <button class="tog-btn" onclick="setRCGate('item-h4-rc','lev','no',this)">✗</button>
+        </div>
+      </div>
+      <div id="lev-wait" style="display:none;padding:12px 20px 12px 40px;background:var(--s2);border-bottom:1px solid var(--border);border-left:3px solid var(--orange)">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.84rem;color:var(--orange);letter-spacing:1px;margin-bottom:4px">⏳ WARTEN AUF: H4 Reversal Candle</div>
+        <div style="font-size:0.83rem;color:var(--muted2);font-weight:600;line-height:1.7">→ H4 Chart öffnen · Alarm auf H4 Close setzen</div>
+      </div>
+    </div>
+
+    <!-- ENTRY CHECKLISTE -->
+    <div id="entry-checklist" style="display:none">
+      <div style="padding:10px 20px;background:var(--s2);border-bottom:1px solid var(--border2);border-top:2px solid var(--green)">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--green);letter-spacing:2px">ENTRY CHECKLISTE — SCHRITT FÜR SCHRITT</div>
+      </div>
+
+      <!-- Schritt 1: Impuls -->
+      <div class="item" id="item-entry-1">
+        <div class="item-left">
+          <div class="item-dot" style="background:var(--orange)"></div>
+          <div>
+            <div class="item-text"><span style="font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:0.85rem;margin-right:8px">01</span>Impuls</div>
+            <div class="item-sub">Impulsive Bewegung in Trendrichtung erkennbar</div>
+          </div>
+        </div>
+        <div class="toggle-wrap">
+          <button class="tog-btn" onclick="setEntryStep(1,'yes',this)">✓</button>
+          <button class="tog-btn" onclick="setEntryStep(1,'no',this)">✗</button>
+        </div>
+      </div>
+      <div id="entry-wait-1" class="entry-wait-box" style="display:none">
+        <span class="ewb-label">⏳ WARTEN AUF: Impuls</span>
+        <span class="ewb-sub">→ Chart einzeichnen · Alarm setzen wenn Impuls startet</span>
+      </div>
+
+      <!-- Schritt 2: Confirmation Candle -->
+      <div class="item" id="item-entry-2" style="display:none">
+        <div class="item-left">
+          <div class="item-dot" style="background:var(--orange)"></div>
+          <div>
+            <div class="item-text"><span style="font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:0.85rem;margin-right:8px">02</span>Confirmation Candle</div>
+            <div class="item-sub">Bestätigungskerze nach Impuls geschlossen</div>
+          </div>
+        </div>
+        <div class="toggle-wrap">
+          <button class="tog-btn" onclick="setEntryStep(2,'yes',this)">✓</button>
+          <button class="tog-btn" onclick="setEntryStep(2,'no',this)">✗</button>
+        </div>
+      </div>
+      <div id="entry-wait-2" class="entry-wait-box" style="display:none">
+        <span class="ewb-label">⏳ WARTEN AUF: Confirmation Candle</span>
+        <span class="ewb-sub">→ Chart einzeichnen · Alarm auf Confirmation-Level setzen</span>
+      </div>
+
+      <!-- Schritt 3: Clean Traffic -->
+      <div class="item" id="item-entry-3" style="display:none">
+        <div class="item-left">
+          <div class="item-dot" style="background:var(--orange)"></div>
+          <div>
+            <div class="item-text"><span style="font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:0.85rem;margin-right:8px">03</span>Clean Traffic</div>
+            <div class="item-sub">Kein struktureller Widerstand / Support im Weg</div>
+          </div>
+        </div>
+        <div class="toggle-wrap">
+          <button class="tog-btn" onclick="setEntryStep(3,'yes',this)">✓</button>
+          <button class="tog-btn" onclick="setEntryStep(3,'no',this)">✗</button>
+        </div>
+      </div>
+      <div id="entry-wait-3" class="entry-wait-box" style="display:none">
+        <span class="ewb-label">⏳ WARTEN AUF: Clean Traffic</span>
+        <span class="ewb-sub">→ Hindernisse im Chart einzeichnen · Alarm setzen wenn Zone gebrochen</span>
+      </div>
+
+      <!-- Schritt 4: Pullback -->
+      <div class="item" id="item-entry-4" style="display:none">
+        <div class="item-left">
+          <div class="item-dot" style="background:var(--orange)"></div>
+          <div>
+            <div class="item-text"><span style="font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:0.85rem;margin-right:8px">04</span>Pullback</div>
+            <div class="item-sub">Preis zieht in Entry-Zone zurück</div>
+          </div>
+        </div>
+        <div class="toggle-wrap">
+          <button class="tog-btn" onclick="setEntryStep(4,'yes',this)">✓</button>
+          <button class="tog-btn" onclick="setEntryStep(4,'no',this)">✗</button>
+        </div>
+      </div>
+      <div id="entry-wait-4" class="entry-wait-box" style="display:none">
+        <span class="ewb-label">⏳ WARTEN AUF: Pullback</span>
+        <span class="ewb-sub">→ Entry-Zone einzeichnen · Alarm auf Pullback-Level setzen</span>
+      </div>
+
+      <!-- Schritt 5: Reversal Candle -->
+      <div class="item" id="item-entry-5" style="display:none">
+        <div class="item-left">
+          <div class="item-dot" style="background:var(--orange)"></div>
+          <div>
+            <div class="item-text"><span style="font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:0.85rem;margin-right:8px">05</span>Reversal Candle</div>
+            <div class="item-sub">R.C. in Entry-Zone bestätigt — Kerzenschluss abwarten</div>
+          </div>
+        </div>
+        <div class="toggle-wrap">
+          <button class="tog-btn" onclick="setEntryStep(5,'yes',this)">✓</button>
+          <button class="tog-btn" onclick="setEntryStep(5,'no',this)">✗</button>
+        </div>
+      </div>
+      <div id="entry-wait-5" class="entry-wait-box" style="display:none">
+        <span class="ewb-label">⏳ WARTEN AUF: Reversal Candle</span>
+        <span class="ewb-sub">→ Zone im Chart markieren · Alarm auf Entry-Zone setzen</span>
+      </div>
+
+      <!-- Schritt 6: Session -->
+      <div class="item" id="item-entry-6" style="display:none">
+        <div class="item-left">
+          <div class="item-dot" style="background:var(--orange)"></div>
+          <div>
+            <div class="item-text"><span style="font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:0.85rem;margin-right:8px">06</span>Session</div>
+            <div class="item-sub" style="line-height:1.9;margin-top:6px">
+              <span style="color:var(--amber);font-family:'IBM Plex Mono',monospace;font-size:0.85rem;letter-spacing:1px">LONDON</span>
+              <span style="color:var(--muted2);margin-left:8px">08:00 – 16:30 UTC</span>
+              <span style="color:var(--muted);font-size:0.82rem;margin-left:8px">(09:00 – 17:30 MEZ)</span>
+              <br>
+              <span style="color:var(--blue);font-family:'IBM Plex Mono',monospace;font-size:0.85rem;letter-spacing:1px">NEW YORK</span>
+              <span style="color:var(--muted2);margin-left:8px">13:30 – 20:00 UTC</span>
+              <span style="color:var(--muted);font-size:0.82rem;margin-left:8px">(14:30 – 21:00 MEZ)</span>
+              <br>
+              <span style="color:var(--red);font-family:'IBM Plex Mono',monospace;font-size:0.82rem;letter-spacing:1px">DEAD ZONE</span>
+              <span style="color:var(--muted);font-size:0.82rem;margin-left:8px">20:00 – 08:00 UTC — kein Trade</span>
+            </div>
+          </div>
+        </div>
+        <div class="toggle-wrap">
+          <button class="tog-btn" onclick="setEntryStep(6,'yes',this)">✓</button>
+          <button class="tog-btn" onclick="setEntryStep(6,'no',this)">✗</button>
+        </div>
+      </div>
+      <div id="entry-wait-6" class="entry-wait-box" style="display:none">
+        <span class="ewb-label">⏳ WARTEN AUF: Aktive Session</span>
+        <span class="ewb-sub">→ London Open: 08:00 UTC · NY Open: 13:30 UTC · Alarm setzen</span>
+      </div>
+
+      <!-- Entry Ready Banner -->
+      <div id="entry-ready" style="display:none;padding:18px 20px;background:var(--green-dim);border-top:2px solid var(--green)">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:1rem;font-weight:700;color:var(--green);letter-spacing:2px">✓ ALLE 6 PUNKTE VALIDE — ENTRY BEREIT</div>
+        <div style="font-size:0.88rem;color:rgba(74,222,128,0.7);margin-top:4px;font-weight:600">Setup vollständig bestätigt. Entry ausführen.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- VERDICT -->
+<div class="verdict" id="verdict">
+  <div class="verdict-icon" id="verdict-icon" style="color:var(--muted)">○</div>
+  <div class="verdict-text">
+    <div class="verdict-title" id="verdict-title" style="color:var(--muted)">Checkliste ausfüllen</div>
+    <div class="verdict-sub" id="verdict-sub">Session-Check noch nicht abgeschlossen</div>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<script>
+const state={}, tfState={};
+let trendSel=null, criteria={};
+const HARD=['item-news-macro','item-dxy-pump','item-btc-manip','item-btc-ntzone'];
+
+/* ── Items ── */
+function setItem(id,val,btn){
+  const el=document.getElementById(id); if(!el) return;
+  el.querySelectorAll('.tog-btn').forEach(b=>b.classList.remove('yes','no'));
+  if(state[id]===val){delete state[id];}
+  else{state[id]=val; btn.classList.add(val);}
+  el.classList.remove('answered-yes','answered-no');
+  if(state[id]) el.classList.add('answered-'+state[id]);
+  upProg(); upVerdict();
+}
+
+/* ── TF ── */
+function setTF(tf,dir,btn){
+  const row=btn.closest('.tf-row'); if(!row) return;
+  row.querySelectorAll('.tf-btn').forEach(b=>b.className='tf-btn');
+  if(tfState[tf]===dir){delete tfState[tf];}
+  else{tfState[tf]=dir; btn.classList.add(dir);}
+  upTFSummary(); upProg(); upVerdict();
+}
+function upTFSummary(){
+  renderTFSummary('tf-htf-summary',['monthly','weekly','daily','h12']);
+  renderTFSummary('tf-ltf-summary',['h4','m30']);
+}
+function renderTFSummary(elId,keys){
+  const el=document.getElementById(elId); if(!el) return;
+  const filled=keys.filter(k=>tfState[k]);
+  if(!filled.length){el.style.display='none';return;}
+  const cols={bull:'var(--green)',bear:'var(--red)',range:'var(--amber)',unclear:'var(--muted2)'};
+  const lbls={bull:'▲ BULL',bear:'▼ BEAR',range:'⇔ RANGE',unclear:'? UNKLAR'};
+  el.innerHTML=filled.map(k=>`<span style="color:${cols[tfState[k]]};margin-right:16px">${k.toUpperCase()}: ${lbls[tfState[k]]}</span>`).join('');
+  el.style.display='block';
+}
+
+/* ── Selectors ── */
+function selBtn(btn,cls){
+  const g=btn.dataset.g;
+  document.querySelectorAll(`[data-g="${g}"]`).forEach(b=>b.className='sel-btn');
+  btn.classList.add('a-'+cls);
+}
+function selTrend(btn,dir){
+  document.querySelectorAll('[data-g="trend"]').forEach(b=>b.className='sel-btn');
+  const r=document.getElementById('trend-result');
+  if(trendSel===dir){trendSel=null;r.style.display='none';}
+  else{
+    trendSel=dir; btn.classList.add('a-'+dir);
+    const msgs={bull:'▲ BULLISH — Long-Kontext aktiv. Trend Break + Confirmation H4/H1 prüfen.',
+      bear:'▼ BEARISH — Short-Kontext aktiv. Trend Break + Confirmation H4/H1 prüfen.',
+      range:'⇔ RANGE — Reaktion an den Extremen abwarten.',
+      unclear:'⚠ NO TRADE ZONE — Unklar. Kein Trade bis klare Richtung erkennbar.'};
+    r.className='trend-result tr-'+dir;
+    r.textContent=msgs[dir];
+  }
+  upVerdict();
+}
+function selDir(btn,dir){
+  document.querySelectorAll('[data-g="dir"]').forEach(b=>b.className='sel-btn');
+  btn.classList.add(dir==='long'?'a-bull':'a-bear');
+  document.getElementById('long-setup').classList.toggle('on',dir==='long');
+  document.getElementById('short-setup').classList.toggle('on',dir==='short');
+  upProg();
+}
+function showSub(id,show){
+  document.getElementById(id).classList.toggle('on',show); upProg();
+}
+
+/* ── RC Gate & Entry Checklist ── */
+let activeSetupType = null;
+let rcGateState = { spot: null, lev: null };
+let entrySteps = {};
+
+function selectSetupType(type) {
+  activeSetupType = type;
+  document.getElementById('gate-spot-btn').className = 'sel-btn' + (type === 'spot' ? ' a-on' : '');
+  document.getElementById('gate-lev-btn').className = 'sel-btn' + (type === 'lev' ? ' a-on' : '');
+  document.getElementById('gate-spot').style.display = type === 'spot' ? 'block' : 'none';
+  document.getElementById('gate-lev').style.display = type === 'lev' ? 'block' : 'none';
+  // reset checklist on type switch
+  entrySteps = {};
+  document.getElementById('entry-checklist').style.display = 'none';
+  ['spot-wait','lev-wait'].forEach(id => { const el = document.getElementById(id); if(el) el.style.display = 'none'; });
+  resetEntryChecklist();
+  upProg(); upVerdict();
+}
+
+function setRCGate(itemId, type, val, btn) {
+  const el = document.getElementById(itemId); if (!el) return;
+  el.querySelectorAll('.tog-btn').forEach(b => b.classList.remove('yes','no'));
+  if (rcGateState[type] === val) {
+    rcGateState[type] = null;
+  } else {
+    rcGateState[type] = val;
+    btn.classList.add(val);
+  }
+  el.classList.remove('answered-yes','answered-no');
+  if (rcGateState[type]) el.classList.add('answered-' + rcGateState[type]);
+
+  const waitId = type === 'spot' ? 'spot-wait' : 'lev-wait';
+  const waitEl = document.getElementById(waitId);
+
+  if (rcGateState[type] === 'yes') {
+    if (waitEl) waitEl.style.display = 'none';
+    document.getElementById('entry-checklist').style.display = 'block';
+    resetEntryChecklist();
+    renderEntryStep(1);
+  } else if (rcGateState[type] === 'no') {
+    if (waitEl) waitEl.style.display = 'block';
+    document.getElementById('entry-checklist').style.display = 'none';
+    resetEntryChecklist();
+  } else {
+    if (waitEl) waitEl.style.display = 'none';
+    document.getElementById('entry-checklist').style.display = 'none';
+    resetEntryChecklist();
+  }
+  upProg(); upVerdict();
+}
+
+function resetEntryChecklist() {
+  for (let i = 1; i <= 6; i++) {
+    const item = document.getElementById('item-entry-' + i);
+    const wait = document.getElementById('entry-wait-' + i);
+    if (item) {
+      if (i > 1) item.style.display = 'none';
+      item.classList.remove('answered-yes','answered-no');
+      item.querySelectorAll('.tog-btn').forEach(b => b.classList.remove('yes','no'));
+    }
+    if (wait) wait.style.display = 'none';
+  }
+  const ready = document.getElementById('entry-ready');
+  if (ready) ready.style.display = 'none';
+  entrySteps = {};
+}
+
+function renderEntryStep(step) {
+  const item = document.getElementById('item-entry-' + step);
+  if (item) item.style.display = 'grid';
+}
+
+function setEntryStep(step, val, btn) {
+  const item = document.getElementById('item-entry-' + step);
+  const wait = document.getElementById('entry-wait-' + step);
+
+  // Toggle
+  if (entrySteps[step] === val) {
+    entrySteps[step] = null;
+    btn.classList.remove(val);
+    item.classList.remove('answered-yes','answered-no');
+    // hide all subsequent steps + ready
+    for (let i = step + 1; i <= 6; i++) {
+      const ni = document.getElementById('item-entry-' + i);
+      const nw = document.getElementById('entry-wait-' + i);
+      if (ni) { ni.style.display = 'none'; ni.classList.remove('answered-yes','answered-no'); ni.querySelectorAll('.tog-btn').forEach(b=>b.classList.remove('yes','no')); }
+      if (nw) nw.style.display = 'none';
+      entrySteps[i] = null;
+    }
+    document.getElementById('entry-ready').style.display = 'none';
+    upProg(); upVerdict();
+    return;
+  }
+
+  item.querySelectorAll('.tog-btn').forEach(b => b.classList.remove('yes','no'));
+  entrySteps[step] = val;
+  btn.classList.add(val);
+  item.classList.remove('answered-yes','answered-no');
+  item.classList.add('answered-' + val);
+
+  if (val === 'yes') {
+    if (wait) wait.style.display = 'none';
+    if (step < 6) {
+      // hide wait of next step first, show the item
+      const nw = document.getElementById('entry-wait-' + (step+1));
+      if (nw) nw.style.display = 'none';
+      renderEntryStep(step + 1);
+    } else {
+      // all 6 done
+      document.getElementById('entry-ready').style.display = 'block';
+    }
+  } else {
+    // not fulfilled: show wait box, hide all further steps
+    if (wait) wait.style.display = 'flex';
+    for (let i = step + 1; i <= 6; i++) {
+      const ni = document.getElementById('item-entry-' + i);
+      const nw = document.getElementById('entry-wait-' + i);
+      if (ni) { ni.style.display = 'none'; ni.classList.remove('answered-yes','answered-no'); ni.querySelectorAll('.tog-btn').forEach(b=>b.classList.remove('yes','no')); }
+      if (nw) nw.style.display = 'none';
+      entrySteps[i] = null;
+    }
+    document.getElementById('entry-ready').style.display = 'none';
+  }
+  upProg(); upVerdict();
+}
+
+/* ── Criteria (kept for compatibility, unused now) ── */
+function setCrit(key,val){
+  criteria[key]=val;
+  const y=document.getElementById('cy-'+key), n=document.getElementById('cn-'+key);
+  if(y) y.className='crit-btn'+(val?' yes':'');
+  if(n) n.className='crit-btn'+(!val?' no':'');
+}
+
+/* ── Classify (kept for compatibility) ── */
+function classify(){}
+
+/* ── Progress ── */
+function upProg(){
+  const all=document.querySelectorAll('.item[id]');
+  const vis=Array.from(all).filter(el=>el.offsetParent!==null);
+  const tot=vis.length, ans=vis.filter(el=>state[el.id]).length;
+  document.getElementById('prog-count').textContent=ans+' / '+tot;
+  document.getElementById('prog-fill').style.width=(tot?Math.round(ans/tot*100):0)+'%';
+}
+
+/* ── Verdict ── */
+function upVerdict(){
+  const vd=document.getElementById('verdict');
+  const vt=document.getElementById('verdict-title');
+  const vs=document.getElementById('verdict-sub');
+  const vi=document.getElementById('verdict-icon');
+  const hard=HARD.some(id=>state[id]==='no');
+  const unclear=trendSel==='unclear'||Object.entries(tfState).some(([k,v])=>['monthly','weekly','daily','h12'].includes(k)&&v==='unclear');
+  vd.className='verdict';
+  if(hard){
+    vd.classList.add('stop'); vi.textContent='✗';
+    vt.style.color='var(--red)'; vt.textContent='KEIN TRADE — Kritischer Filter nicht erfüllt';
+    vs.textContent='Session beenden. Filter neu prüfen bevor nächster Versuch.';
+  } else if(unclear){
+    vd.classList.add('stop'); vi.textContent='⚠';
+    vt.style.color='var(--amber)'; vt.textContent='NO TRADE ZONE — Trend / HTF unklar';
+    vs.textContent='Abwarten bis klare Richtungsbestätigung vorliegt.';
+  } else {
+    const yc=Object.values(state).filter(v=>v==='yes').length;
+    if(yc>=8){vd.classList.add('go');vi.textContent='✓';vt.style.color='var(--green)';vt.textContent='KONTEXT VALIDE — Setup analysieren';vs.textContent='Alle kritischen Filter bestanden. Entry-Logik prüfen.';}
+    else if(yc>=4){vd.classList.add('warn');vi.textContent='◑';vt.style.color='var(--amber)';vt.textContent='IN BEARBEITUNG — weiter abarbeiten';vs.textContent='Noch offene Punkte in der Checkliste.';}
+    else{vi.textContent='○';vt.style.color='var(--muted)';vt.textContent='Checkliste ausfüllen';vs.textContent='Session-Check noch nicht abgeschlossen';}
+  }
+}
+
+function resetAll(){
+  Object.keys(state).forEach(k=>delete state[k]);
+  Object.keys(tfState).forEach(k=>delete tfState[k]);
+  Object.keys(criteria).forEach(k=>delete criteria[k]);
+  trendSel=null;
+  activeSetupType=null; rcGateState={spot:null,lev:null}; entrySteps={};
+  document.querySelectorAll('.item[id]').forEach(el=>{
+    el.classList.remove('answered-yes','answered-no');
+    el.querySelectorAll('.tog-btn').forEach(b=>b.classList.remove('yes','no'));
+  });
+  document.querySelectorAll('.sel-btn').forEach(b=>b.className='sel-btn');
+  document.querySelectorAll('.crit-btn').forEach(b=>b.className='crit-btn');
+  document.querySelectorAll('.tf-btn').forEach(b=>b.className='tf-btn');
+  ['trend-result','tf-htf-summary','tf-ltf-summary'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+  ['long-setup','short-setup','sup-sub','res-sub'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('on');});
+  const gb=document.getElementById('grade-box'); if(gb) gb.className='grade-box';
+  document.getElementById('trend-result').className='trend-result';
+  const ecr=document.getElementById('entry-ready'); if(ecr) ecr.style.display='none';
+  resetEntryChecklist();
+  upProg(); upVerdict();
+}
+
+/* ── News Loader ── */
+async function loadNews(){
+  const container=document.getElementById('news-container');
+  const status=document.getElementById('news-status');
+  container.innerHTML='';
+  status.className='news-status';
+  status.textContent='LADE NEWS...';
+
+  // Multiple API attempts with CORS-friendly endpoints
+  const attempts=[
+    // 1. GNews - free, CORS enabled
+    async()=>{
+      const r=await fetch('https://gnews.io/api/v4/search?q=bitcoin+crypto&lang=en&country=us&max=6&apikey=pub_demo&sortby=publishedAt',{mode:'cors'});
+      if(!r.ok) throw new Error('gnews fail');
+      const d=await r.json();
+      return d.articles.map(a=>({title:a.title,url:a.url,source:a.source?.name||'GNews',time:new Date(a.publishedAt),sent:'neu'}));
+    },
+    // 2. CryptoCompare - free public, no key needed for basic
+    async()=>{
+      const r=await fetch('https://min-api.cryptocompare.com/data/v2/news/?lang=EN&categories=BTC,Regulation,ETF',{mode:'cors'});
+      if(!r.ok) throw new Error('cc fail');
+      const d=await r.json();
+      if(d.Type!==100) throw new Error('cc error');
+      return d.Data.slice(0,6).map(a=>({
+        title:a.title,url:a.url,
+        source:(a.source_info?.name||a.source||'').substring(0,16),
+        time:new Date(a.published_on*1000),sent:'neu'
+      }));
+    },
+    // 3. AllOrigins proxy around CryptoPanic public
+    async()=>{
+      const target=encodeURIComponent('https://cryptopanic.com/api/v1/posts/?public=true&currencies=BTC&filter=important');
+      const r=await fetch(`https://api.allorigins.win/get?url=${target}`,{mode:'cors'});
+      if(!r.ok) throw new Error('ao fail');
+      const outer=await r.json();
+      const d=JSON.parse(outer.contents);
+      return d.results.slice(0,6).map(a=>({
+        title:a.title,url:a.url,source:a.source?.title||'CryptoPanic',
+        time:new Date(a.published_at),
+        sent:a.votes?.positive>a.votes?.negative?'pos':a.votes?.negative>a.votes?.positive?'neg':'neu'
+      }));
+    },
+    // 4. RSS2JSON - CoinTelegraph feed
+    async()=>{
+      const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fcointelegraph.com%2Frss%2Fcategory%2Fbitcoin',{mode:'cors'});
+      if(!r.ok) throw new Error('rss fail');
+      const d=await r.json();
+      if(d.status!=='ok') throw new Error('rss error');
+      return d.items.slice(0,6).map(a=>({
+        title:a.title,url:a.link,source:'CoinTelegraph',
+        time:new Date(a.pubDate),sent:'neu'
+      }));
+    }
+  ];
+
+  let loaded=false;
+  for(const attempt of attempts){
+    try{
+      const items=await attempt();
+      if(!items||!items.length) continue;
+      renderNews(items);
+      status.className='news-status ok';
+      status.textContent='✓ LIVE — '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+      loaded=true; break;
+    } catch(e){ continue; }
+  }
+
+  if(!loaded){
+    status.className='news-status err';
+    status.textContent='⚠ MANUELL PRÜFEN';
+    container.innerHTML="";
+  }
+}
+
+function renderNews(items){
+  const c=document.getElementById('news-container'); c.innerHTML='';
+  items.forEach(item=>{
+    const rel=relTime(item.time);
+    const sentLbl={pos:'BULLISH',neg:'BEARISH',neu:'NEUTRAL'}[item.sent];
+    const div=document.createElement('div'); div.className='news-item';
+    div.innerHTML=`<div class="news-left">
+        <span class="news-source">${(item.source||'').toUpperCase().substring(0,12)}</span>
+        <span class="news-sent sent-${item.sent}">${sentLbl}</span>
+      </div>
+      <div class="news-body">
+        <div class="news-title"><a href="${item.url}" target="_blank" rel="noopener">${item.title}</a></div>
+        <div class="news-time">${rel}</div>
+      </div>`;
+    c.appendChild(div);
+  });
+}
+
+function relTime(d){
+  const m=Math.floor((Date.now()-d)/60000);
+  if(m<1) return 'GERADE EBEN';
+  if(m<60) return `VOR ${m} MIN`;
+  if(m<1440) return `VOR ${Math.floor(m/60)} STD`;
+  return d.toLocaleDateString('de-DE',{day:'2-digit',month:'short'});
+}
+
+loadNews();
+upProg();
+</script>
+</body>
+</html>
